@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Студенттік тестілеу</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="page">
+    <section id="screen-start" class="screen active">
+      <div class="card card-login">
+        <header class="card-head card-head--center">
+          <h1 class="card-title">Кіру</h1>
+          <p class="card-subtitle">Студенттік тестілеу жүйесі</p>
+        </header>
+
+        <form id="form-start" class="form" novalidate>
+          <div class="field">
+            <label for="student-name">Аты-жөні</label>
+            <input type="text" id="student-name" placeholder="Аты-жөніңізді енгізіңіз" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="student-team">Тобы</label>
+            <div class="select-wrap">
+              <select id="student-team" required>
+                <option value="">Топты таңдаңыз</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="student-specialty">Мамандық</label>
+            <div class="select-wrap">
+              <select id="student-specialty" required>
+                <option value="">Мамандықты таңдаңыз</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Бастау</button>
+
+          <div id="start-error" class="alert alert-error" hidden>
+            <svg class="alert-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 4.5v4M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span id="start-error-text">Барлық өрістерді толтыру міндетті</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="screen-quiz" class="screen screen-quiz">
+      <header class="quiz-top">
+        <div class="quiz-top-left">
+          <h1 class="quiz-title">Тестілеу</h1>
+          <p class="quiz-subtitle" id="quiz-specialty"></p>
+        </div>
+        <span class="quiz-counter" id="quiz-progress-text">1 / 20</span>
+      </header>
+
+      <div class="card card-quiz">
+        <div class="progress-bar-top">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <p class="question-label" id="question-label">Сұрақ 1</p>
+        <h2 class="question-text" id="question-text"></h2>
+
+        <form id="options-form" class="options-list"></form>
+
+        <div id="quiz-error" class="alert alert-error alert-inline" hidden>
+          <svg class="alert-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 4.5v4M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Жауап таңдаңыз</span>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="btn-next">Келесі</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen">
+      <div class="card card-result">
+        <header class="card-head card-head--center">
+          <h1 class="card-title">Нәтиже</h1>
+          <p class="card-subtitle">Тестілеу аяқталды</p>
+        </header>
+
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="score-ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="8"/>
+            <circle class="score-ring-fill" id="score-ring-fill" cx="60" cy="60" r="52" fill="none" stroke-width="8" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+          </svg>
+          <span class="score-percent" id="result-percent">0%</span>
+        </div>
+
+        <dl class="result-list">
+          <div class="result-row">
+            <dt>Дұрыс жауаптар:</dt>
+            <dd id="result-correct">0 / 20</dd>
+          </div>
+          <div class="result-row">
+            <dt>Аты-жөні:</dt>
+            <dd id="result-name">—</dd>
+          </div>
+          <div class="result-row">
+            <dt>Тобы:</dt>
+            <dd id="result-team">—</dd>
+          </div>
+          <div class="result-row">
+            <dt>Мамандық:</dt>
+            <dd id="result-specialty">—</dd>
+          </div>
+        </dl>
+
+        <button type="button" class="btn btn-primary btn-full" id="btn-restart">Қайта өту</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
